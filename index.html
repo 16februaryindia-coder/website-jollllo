@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b50">
+<title>THRYVVT — Website Builder</title>
+<style>
+:root{--green:#176b50;--dark:#14231f;--muted:#66766e;--paper:#f4f7f3;--line:#e2e9e2;--lime:#c8f36b;--white:#fff;--shadow:0 16px 45px rgba(20,35,31,.09)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--dark);background:var(--paper)}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b4dc8c;outline-offset:2px}
+.hidden{display:none!important}.appbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,52px);position:sticky;top:0;z-index:20}.brand{font-size:23px;font-weight:950;letter-spacing:-1.2px}.brand span{color:var(--green)}.bar-right{display:flex;align-items:center;gap:12px}.tag{font-size:11px;font-weight:850;letter-spacing:.7px;color:var(--green);background:#edf6e8;padding:7px 11px;border-radius:30px}.quiet{background:transparent;color:var(--muted);font-weight:650;padding:9px 12px;border-radius:9px}.quiet:hover{background:#f1f5f0}.btn{border-radius:11px;padding:12px 17px;font-weight:800;transition:.15s}.btn.primary{background:var(--green);color:white}.btn.primary:hover{background:#10563f;transform:translateY(-1px)}.btn.soft{background:#eaf0e9;color:var(--dark)}.btn.outline{background:white;border:1px solid var(--line);color:var(--dark)}.btn.small{padding:8px 11px;font-size:13px}.wrap{width:min(1160px,calc(100% - 36px));margin:0 auto}.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:900;color:var(--green);text-transform:uppercase}.muted{color:var(--muted)}h1,h2,h3,p{margin-top:0}.welcome{min-height:calc(100vh - 66px);display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:40px;padding:56px 0}.welcome h1{font-size:clamp(42px,6vw,70px);line-height:.99;letter-spacing:-3.5px;margin:17px 0}.welcome p{font-size:17px;line-height:1.7;color:var(--muted);max-width:560px}.welcome-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.visual-board{background:linear-gradient(135deg,#e7f2df,#f9fbf6);border-radius:28px;padding:25px;min-height:410px;display:grid;grid-template-columns:1fr 1fr;gap:15px;align-content:center;transform:rotate(1deg)}.visual-card{background:white;border:1px solid #e5ece2;border-radius:17px;padding:15px;box-shadow:0 12px 30px #1833210c}.visual-card.tall{grid-row:span 2}.fake-photo{height:120px;border-radius:12px;background:linear-gradient(135deg,#c8dfbd,#eff5e8);margin-bottom:12px;display:grid;place-items:center;color:var(--green);font-size:28px}.visual-card strong{font-size:14px}.visual-card small{display:block;color:var(--muted);margin-top:5px}.stepsline{display:flex;gap:10px;flex-wrap:wrap;margin-top:35px;color:var(--muted);font-size:12px}.stepsline span{background:white;border:1px solid var(--line);border-radius:30px;padding:7px 10px}
+.page{padding:46px 0 70px;min-height:calc(100vh - 66px)}.page-head{max-width:740px;margin-bottom:28px}.page-head h1{font-size:clamp(30px,4vw,45px);letter-spacing:-1.8px;margin:9px 0}.page-head p{color:var(--muted);line-height:1.6}.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.choice{background:white;border:1.5px solid var(--line);border-radius:18px;padding:22px;text-align:left;min-height:225px;box-shadow:0 6px 24px #1b35200a;transition:.18s}.choice:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:var(--shadow)}.choice .ico{width:43px;height:43px;border-radius:13px;background:#edf5e9;display:grid;place-items:center;color:var(--green);font-size:22px;margin-bottom:22px}.choice h3{font-size:18px;margin-bottom:8px}.choice p{font-size:13px;line-height:1.55;color:var(--muted);min-height:42px}.choice b{font-size:12px;color:var(--green)}
+.form-card{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;max-width:820px;box-shadow:0 8px 30px #1b35200a}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:800}.field input,.field textarea,.field select{border:1px solid #dce5dc;border-radius:10px;padding:12px 13px;background:#fff;color:var(--dark);width:100%}.field textarea{min-height:108px;resize:vertical}.field small{font-size:11px;color:var(--muted)}.checks{display:grid;gap:11px;margin:18px 0}.check{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#4f6057}.form-actions{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}.notice{padding:12px 14px;border-radius:11px;background:#fff7e6;color:#75501b;font-size:13px;line-height:1.5;margin-top:14px}
+.editor-shell{height:calc(100vh - 66px);min-height:620px;display:flex;flex-direction:column;background:#f4f6f3}.editor-top{height:56px;flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px}.editor-name{font-size:13px;font-weight:850}.editor-top-left,.editor-top-right{display:flex;align-items:center;gap:7px}.editor-body{display:grid;grid-template-columns:225px minmax(0,1fr) 235px;min-height:0;flex:1}.side{background:#fff;padding:17px 14px;overflow:auto;border-right:1px solid var(--line)}.side.right{border-right:0;border-left:1px solid var(--line)}.side h4{font-size:10px;color:var(--muted);letter-spacing:1.2px;margin:2px 0 12px}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tool{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 7px;text-align:center;font-size:11px;font-weight:750;color:#35453c}.tool span{display:block;font-size:18px;color:var(--green);margin-bottom:4px}.tool:hover{border-color:var(--green);background:#f4f8f1}.side-sep{height:1px;background:var(--line);margin:17px 0}.side p{font-size:11px;line-height:1.5;color:var(--muted)}.prop{margin-bottom:14px}.prop label{display:block;font-size:11px;font-weight:800;margin-bottom:6px}.prop input,.prop textarea,.prop select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:12px}.prop textarea{min-height:70px}.canvas-area{overflow:auto;padding:30px;display:flex;justify-content:center;align-items:flex-start;position:relative}.canvas-inner{width:min(100%,900px);min-height:700px;background:white;box-shadow:0 8px 32px #203a2514;border:1px solid #e6ece5;transition:width .2s}.canvas-inner.tablet{width:768px}.canvas-inner.mobile{width:390px}.site-nav{height:62px;padding:0 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #edf0eb;font-weight:850}.site-nav small{font-size:12px;color:#66746d;font-weight:550}.site-block{position:relative;cursor:pointer}.site-block.selected{outline:2px solid #2c9b72;outline-offset:-2px}.site-block.selected:after{content:"Selected";position:absolute;right:7px;top:7px;background:var(--green);color:white;font-size:9px;padding:4px 7px;border-radius:5px;z-index:2}.site-hero{padding:75px 9% 58px;background:linear-gradient(135deg,#eef6e8,#f9fbf5)}.site-hero .tiny{font-size:10px;letter-spacing:1.4px;color:var(--green);font-weight:900}.site-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.06;letter-spacing:-1.7px;margin:14px 0}.site-hero p{max-width:520px;color:#5e6d64;line-height:1.65}.site-hero button{background:var(--green);color:white;border-radius:9px;padding:11px 16px;margin-top:7px}.site-features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;padding:26px}.site-feature{padding:19px;background:#f7f9f5;border:1px solid #edf1e9;border-radius:12px}.site-feature h3{font-size:14px;margin:8px 0}.site-feature p{font-size:11px;color:var(--muted);margin:0}.site-products{padding:18px 26px 30px}.site-products h2{font-size:19px}.product-list{display:flex;gap:12px;flex-wrap:wrap}.product-item{border:1px solid var(--line);padding:13px;border-radius:11px;min-width:140px;flex:1}.product-item b{display:block;font-size:13px}.product-item small{display:block;color:var(--muted);margin:6px 0}.product-item strong{color:var(--green);font-size:12px}.editor-foot{padding:7px 15px;background:#fff;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between}.mobile-preview{max-width:390px}
+.preview-page{background:#eef2ed;min-height:calc(100vh - 66px);padding:25px}.preview-toolbar{max-width:1000px;margin:0 auto 15px;display:flex;justify-content:space-between;align-items:center;gap:10px}.public-preview{max-width:1000px;margin:auto;background:white;min-height:80vh;box-shadow:var(--shadow)}.publish-card{background:white;border:1px solid var(--line);border-radius:18px;padding:25px;max-width:720px}.domain-option{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;display:flex;gap:12px;align-items:flex-start}.domain-option input{margin-top:4px}.domain-option strong{display:block}.domain-option small{display:block;color:var(--muted);margin-top:4px}.domain-input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin-top:8px}.success-panel{padding:18px;background:#eef7e9;border:1px solid #d7e9d0;border-radius:13px;margin-top:15px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14231f;color:white;padding:12px 17px;border-radius:12px;box-shadow:var(--shadow);z-index:60;font-size:13px;max-width:90%;text-align:center}.modal-bg{position:fixed;inset:0;background:#0e201acc;z-index:50;display:grid;place-items:center;padding:18px}.modal{background:white;border-radius:17px;padding:23px;width:min(480px,100%);box-shadow:var(--shadow)}.modal h2{font-size:21px}.modal .field{margin:14px 0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.footer-note{padding:22px 0 40px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:900px){.editor-body{grid-template-columns:185px minmax(0,1fr)}.side.right{display:none}.canvas-area{padding:18px}.welcome{grid-template-columns:1fr}.visual-board{min-height:300px}.editor-top-right .hide-tablet{display:none}}
+@media(max-width:640px){.wrap{width:calc(100% - 28px)}.appbar{height:60px}.welcome{padding:40px 0;min-height:calc(100vh - 60px)}.welcome h1{letter-spacing:-2px}.visual-board{padding:15px;min-height:250px}.choice-grid{grid-template-columns:1fr}.choice{min-height:0}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.page{padding:30px 0}.editor-shell{height:calc(100vh - 60px);min-height:560px}.editor-body{grid-template-columns:58px minmax(0,1fr)}.side{padding:10px 5px}.side h4,.side p,.side .tool-label,.side .side-sep{display:none}.tool-grid{grid-template-columns:1fr}.tool{padding:8px 3px;font-size:9px}.tool span{font-size:17px;margin:0}.canvas-area{padding:9px}.canvas-inner{min-height:650px}.site-nav{padding:0 5%;font-size:12px}.site-nav small{font-size:9px}.site-hero{padding:42px 7%}.site-hero h1{font-size:30px}.site-features{grid-template-columns:1fr;padding:14px}.site-products{padding:15px}.editor-top{padding:0 8px}.editor-name{font-size:11px}.editor-top .btn{padding:8px 9px;font-size:11px}.bar-right .tag{display:none}.preview-page{padding:10px}.preview-toolbar{flex-wrap:wrap}.form-card{padding:17px}}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="brand">THRYVVT<span>.</span></div>
+  <div class="bar-right">
+    <span class="tag">WEBSITE BUILDER</span>
+    <button class="quiet" id="helpBtn">Help &amp; Support</button>
+    <button class="quiet" id="accountBtn">Sign in</button>
+  </div>
+</header>
+
+<main>
+<!-- STEP 1: WELCOME -->
+<section id="welcomeScreen" class="wrap welcome">
+  <div>
+    <div class="eyebrow">YOUR IDEAS. YOUR WEBSITE.</div>
+    <h1>Build a website<br>that feels like you.</h1>
+    <p>Create a business, portfolio, store or personal website. Start with a blank canvas, choose a professionally designed template, or use AI to help create your first draft. You stay in control.</p>
+    <div class="welcome-actions">
+      <button class="btn primary" id="createBtn">Create a website&nbsp; →</button>
+      <button class="btn outline" id="existingBtn">View my projects</button>
+    </div>
+    <div class="stepsline"><span>01&nbsp; Start</span><span>02&nbsp; Design</span><span>03&nbsp; Preview</span><span>04&nbsp; Publish</span></div>
+  </div>
+  <div class="visual-board" aria-label="Website design examples">
+    <div class="visual-card tall"><div class="fake-photo">✦</div><strong>Business website</strong><small>Present your services and grow your brand.</small></div>
+    <div class="visual-card"><div class="fake-photo" style="height:82px">▦</div><strong>Online store</strong><small>Showcase products.</small></div>
+    <div class="visual-card"><div class="fake-photo" style="height:82px">◉</div><strong>Portfolio</strong><small>Share your work.</small></div>
+  </div>
+</section>
+
+<!-- STEP 2: CHOOSE START -->
+<section id="chooseScreen" class="wrap page hidden">
+  <div class="page-head"><div class="eyebrow">CREATE A WEBSITE · STEP 1 OF 3</div><h1>How would you like to start?</h1><p>Choose a starting point. You can edit everything later.</p></div>
+  <div class="choice-grid">
+    <button class="choice" data-method="blank"><div class="ico">✦</div><h3>Start from blank</h3><p>A clean canvas with full control. Build your website section by section.</p><b>SELECT →</b></button>
+    <button class="choice" data-method="template"><div class="ico">▦</div><h3>Choose a template</h3><p>Start with a professionally designed layout and customise it for your brand.</p><b>SELECT →</b></button>
+    <button class="choice" data-method="ai"><div class="ico">✧</div><h3>AI website setup</h3><p>Describe your idea and get an editable first draft when AI generation is connected.</p><b>SELECT →</b></button>
+  </div>
+  <div class="form-actions"><button class="btn soft" id="backWelcome">← Back</button><span class="muted" style="font-size:12px;align-self:center">Manual website creation is always available.</span></div>
+</section>
+
+<!-- STEP 3: DETAILS -->
+<section id="detailsScreen" class="wrap page hidden">
+  <div class="page-head"><div class="eyebrow">PROJECT SETUP · STEP 2 OF 3</div><h1>Tell us about your website</h1><p>A few details help us set up the right structure. You can continue with a blank canvas or a template even if AI is unavailable.</p></div>
+  <div class="form-card">
+    <div class="field-grid">
+      <div class="field full"><label for="sitePurpose">What is your website for?</label><textarea id="sitePurpose" placeholder="Describe what your website should do, who it is for, what you want visitors to see, and what actions they should be able to take."></textarea><small>Give a clear description of your website requirements.</small></div>
+      <div class="field"><label for="brandName">Website / brand name</label><input id="brandName" placeholder="e.g. Green Leaf Studio"></div>
+      <div class="field"><label for="legalName">Legal name (where applicable)</label><input id="legalName" placeholder="Your legal or registered name"></div>
+      <div class="field"><label for="siteType">Website type</label><select id="siteType"><option value="">Choose website type</option><option>Business</option><option>Personal</option><option>Portfolio</option><option>Online store</option><option>Organisation / community</option></select></div>
+      <div class="field"><label for="licenseStatus">Licence status (if required)</label><select id="licenseStatus"><option value="">Select status</option><option>Not required for my activity</option><option>Licence held</option><option>Application in progress</option><option>Not sure — need guidance</option></select></div>
+      <div class="field full"><label for="pagesNeeded">What pages do you need?</label><input id="pagesNeeded" placeholder="e.g. Home, About, Services, Products, Contact"></div>
+      <div class="field"><label for="ownerEmail">Contact email</label><input id="ownerEmail" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="buildMethod">Selected starting method</label><input id="buildMethod" disabled></div>
+    </div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" id="accuracyCheck"> I confirm that the information I provide is accurate and that I have the rights to use the content I upload.</label>
+      <label class="check"><input type="checkbox" id="policyCheck"> I agree to use this platform lawfully and not to create misleading or prohibited websites.</label>
+    </div>
+    <div id="validationMessage" class="notice hidden"></div>
+    <div class="form-actions"><button class="btn soft" id="backChoose">← Back</button><button class="btn primary" id="openEditor">Continue to website editor →</button></div>
+  </div>
+</section>
+
+<!-- STEP 4: EDITOR -->
+<section id="editorScreen" class="editor-shell hidden">
+  <div class="editor-top">
+    <div class="editor-top-left"><span class="editor-name" id="editorProjectName">My Website</span><span class="tag" id="saveStatus">SAVED LOCALLY</span></div>
+    <div class="editor-top-right">
+      <button class="btn outline small hide-tablet" id="undoBtn">↶ Undo</button>
+      <button class="btn outline small hide-tablet" id="redoBtn">↷ Redo</button>
+      <button class="btn outline small" id="previewBtn">Preview</button>
+      <button class="btn primary small" id="publishBtn">Publish</button>
+    </div>
+  </div>
+  <div class="editor-body">
+    <aside class="side">
+      <h4>ADD ELEMENTS</h4>
+      <div class="tool-grid">
+        <button class="tool" data-add="text"><span>T</span><span class="tool-label">Text</span></button>
+        <button class="tool" data-add="image"><span>▧</span><span class="tool-label">Image</span></button>
+        <button class="tool" data-add="button"><span>▣</span><span class="tool-label">Button</span></button>
+        <button class="tool" data-add="section"><span>＋</span><span class="tool-label">Section</span></button>
+        <button class="tool" data-add="product"><span>◇</span><span class="tool-label">Product</span></button>
+        <button class="tool" data-add="contact"><span>✉</span><span class="tool-label">Contact</span></button>
+      </div>
+      <div class="side-sep"></div>
+      <h4>PAGE TOOLS</h4>
+      <button class="tool" style="width:100%;margin-bottom:7px" id="addPage"><span>▤</span><span class="tool-label">Add page</span></button>
+      <button class="tool" style="width:100%" id="selexBtn"><span>⌖</span><span class="tool-label">THRYVVT Selex</span></button>
+      <div class="side-sep"></div>
+      <p>Select an element on the website canvas to edit it. Use the controls on the right or THRYVVT Selex.</p>
+    </aside>
+    <div class="canvas-area">
+      <div class="canvas-inner" id="siteCanvas">
+        <div class="site-nav site-block" data-editable="brand"><span id="siteBrand">YOUR BRAND</span><small>Home　 About　 Contact</small></div>
+        <section class="site-hero site-block" data-editable="hero">
+          <div class="tiny">WELCOME TO OUR WEBSITE</div>
+          <h1 id="siteHeading">Your business,<br>beautifully online.</h1>
+          <p id="siteIntro">Tell visitors what you do, why it matters, and how they can get started. Make this space yours.</p>
+          <button onclick="showToast('Button preview clicked. Add your real destination in the settings.')">Get in touch ↗</button>
+        </section>
+        <section class="site-features site-block" data-editable="features">
+          <div class="site-feature"><div>✦</div><h3>What we do</h3><p>Introduce your services and what makes them special.</p></div>
+          <div class="site-feature"><div>◎</div><h3>Why choose us</h3><p>Share the value and experience customers can expect.</p></div>
+          <div class="site-feature"><div>↗</div><h3>Let's connect</h3><p>Give visitors a clear next step to contact you.</p></div>
+        </section>
+        <section class="site-products site-block" data-editable="products"><h2>Featured products</h2><div class="product-list" id="productList"><div class="product-item"><b>Your first product</b><small>Add real products to show them here.</small><strong>Not for sale yet</strong></div></div></section>
+      </div>
+    </div>
+    <aside class="side right">
+      <h4>ELEMENT SETTINGS</h4>
+      <div id="noSelection" class="muted" style="font-size:12px;line-height:1.5">Select an element on the canvas to edit its content and style.</div>
+      <div id="selectionControls" class="hidden">
+        <div class="prop"><label>Element text / content</label><textarea id="elementText"></textarea></div>
+        <div class="prop"><label>Text colour</label><input id="elementColor" type="color" value="#14231f"></div>
+        <div class="prop"><label>Background colour</label><input id="elementBg" type="color" value="#ffffff"></div>
+        <div class="prop"><label>Font size</label><input id="elementSize" type="number" min="10" max="72" value="16"></div>
+        <button class="btn primary small" id="applyElement" style="width:100%">Apply changes</button>
+        <button class="btn soft small" id="deleteElement" style="width:100%;margin-top:7px">Delete selected element</button>
+      </div>
+      <div class="side-sep"></div>
+      <h4>WEBSITE STYLE</h4>
+      <div class="prop"><label>Accent colour</label><input id="accentColor" type="color" value="#176b50"></div>
+      <div class="prop"><label>Preview size</label><select id="deviceSize"><option value="desktop">Desktop</option><option value="tablet">Tablet</option><option value="mobile">Mobile</option></select></div>
+    </aside>
+  </div>
+  <div class="editor-foot"><span>Changes are saved in this browser in this prototype.</span><span id="selectedLabel">No element selected</span></div>
+</section>
+
+<!-- STEP 5: PREVIEW -->
+<section id="previewScreen" class="preview-page hidden">
+  <div class="preview-toolbar"><div><b>Website preview</b><div class="muted" style="font-size:12px">Review your website before publishing.</div></div><div style="display:flex;gap:8px"><button class="btn soft small" id="backEditor">← Back to editor</button><button class="btn primary small" id="previewPublish">Continue to publish</button></div></div>
+  <div class="public-preview" id="previewMount"></div>
+</section>
+
+<!-- STEP 6: PUBLISH -->
+<section id="publishScreen" class="wrap page hidden">
+  <div class="page-head"><div class="eyebrow">FINAL STEP · PUBLISHING</div><h1>Ready to publish?</h1><p>Review your website address and publishing destination. A live public website requires hosting, a configured domain and a deployed publishing service.</p></div>
+  <div class="publish-card">
+    <h3>Choose your website address</h3>
+    <label class="domain-option"><input type="radio" name="domain" value="subdomain" checked><span><strong>Free THRYVVT address (when available)</strong><small>Example: yourname.thryvvt.com. Availability depends on THRYVVT hosting configuration.</small><input id="subdomainName" class="domain-input" placeholder="your-business" value="mywebsite"></span></label>
+    <label class="domain-option"><input type="radio" name="domain" value="custom"><span><strong>Connect a custom domain</strong><small>Example: www.yourbusiness.com. Domain registration and renewal may cost extra.</small><input id="customDomain" class="domain-input" placeholder="www.yourbusiness.com"></span></label>
+    <div class="checks"><label class="check"><input type="checkbox" id="publishConfirm"> I have reviewed the website and confirm that I have the rights to publish its content.</label></div>
+    <div id="publishNotice" class="notice hidden"></div>
+    <div class="form-actions"><button class="btn soft" id="publishBack">← Back to editor</button><button class="btn primary" id="confirmPublish">Publish website</button></div>
+    <div id="publishSuccess" class="success-panel hidden"><b>Publishing setup saved in this preview.</b><p id="publishUrl" style="margin:6px 0 0;font-size:13px"></p><small>This prototype does not yet deploy to public hosting. Connect the backend, hosting provider, DNS and SSL to make this address live.</small></div>
+  </div>
+</section>
+
+<section id="projectsScreen" class="wrap page hidden">
+  <div class="page-head"><div class="eyebrow">YOUR WORKSPACE</div><h1>My projects</h1><p>Your saved projects on this device will appear here.</p></div>
+  <div class="form-card" id="projectList"><p class="muted">No saved projects yet. Create your first website to get started.</p><button class="btn primary" id="projectCreate">Create a website</button></div>
+  <div class="form-actions"><button class="btn soft" id="projectsHome">← Home</button></div>
+</section>
+</main>
+<div class="footer-note" id="globalFooter">THRYVVT · Your ideas. Your website.</div>
+<div id="modalRoot"></div>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+const screens=['welcomeScreen','chooseScreen','detailsScreen','editorScreen','previewScreen','publishScreen','projectsScreen'];
+let method='blank', selected=null, undoStack=[], redoStack=[], project={name:'My Website',purpose:'',pages:['Home'],products:[]};
+const $=id=>document.getElementById(id);
+function showScreen(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('globalFooter').classList.toggle('hidden',id==='editorScreen');window.scrollTo(0,0)}
+function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.add('hidden'),3000)}
+function snapshot(){undoStack.push($('siteCanvas').innerHTML);if(undoStack.length>30)undoStack.shift();redoStack=[];saveDraft()}
+function saveDraft(){try{localStorage.setItem('thryvvt_project',JSON.stringify({project,html:$('siteCanvas').innerHTML,accent:$('accentColor').value}));$('saveStatus').textContent='SAVED LOCALLY'}catch(e){$('saveStatus').textContent='SAVE UNAVAILABLE'}}
+function restoreDraft(){try{let d=JSON.parse(localStorage.getItem('thryvvt_project'));if(d&&d.html){project=d.project||project;$('siteCanvas').innerHTML=d.html;$('accentColor').value=d.accent||'#176b50';document.documentElement.style.setProperty('--green',$('accentColor').value);bindCanvas();}}catch(e){}}
+function bindCanvas(){$('siteCanvas').querySelectorAll('.site-block').forEach(el=>{el.addEventListener('click',e=>{if(e.target.closest('button'))return;e.stopPropagation();selectElement(el)})})}
+$('createBtn').onclick=()=>showScreen('chooseScreen');$('existingBtn').onclick=()=>{renderProjects();showScreen('projectsScreen')};$('backWelcome').onclick=()=>showScreen('welcomeScreen');$('backChoose').onclick=()=>showScreen('chooseScreen');
+document.querySelectorAll('[data-method]').forEach(btn=>btn.onclick=()=>{method=btn.dataset.method;$('buildMethod').value=method==='blank'?'Start from blank':method==='template'?'Choose a template':'AI website setup';showScreen('detailsScreen')});
+$('openEditor').onclick=()=>{
+ const purpose=$('sitePurpose').value.trim(), brand=$('brandName').value.trim(), type=$('siteType').value, email=$('ownerEmail').value.trim();
+ if(purpose.length<20||!brand||!type||!email||!$('accuracyCheck').checked||!$('policyCheck').checked){$('validationMessage').textContent='Please complete the website description (at least 20 characters), brand name, website type, contact email and both confirmations before continuing.';$('validationMessage').classList.remove('hidden');return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast('Please enter a valid contact email.');return}
+ if($('licenseStatus').value==='Not sure — need guidance'){showToast('Licence details need review. You can save your brief and seek guidance before publishing.')}
+ project={...project,name:brand,purpose,type,email,legalName:$('legalName').value.trim(),license:$('licenseStatus').value,pages:($('pagesNeeded').value||'Home, About, Contact').split(',').map(x=>x.trim()).filter(Boolean),products:[]};
+ $('editorProjectName').textContent=brand;$('siteBrand').textContent=brand.toUpperCase();$('siteHeading').textContent=brand+'\\nbeautifully online.';$('siteIntro').textContent=purpose;
+ if(method==='template'){showToast('Template starting layout loaded. Customise it in the editor.')}
+ if(method==='ai'){showToast('AI connection is not configured yet. Your editable manual canvas is ready instead.')}
+ showScreen('editorScreen');bindCanvas();snapshot()
+};
+function selectElement(el){if(selected)selected.classList.remove('selected');selected=el;selected.classList.add('selected');$('noSelection').classList.add('hidden');$('selectionControls').classList.remove('hidden');$('selectedLabel').textContent='Selected: '+(el.dataset.editable||el.tagName.toLowerCase());$('elementText').value=el.innerText.trim();$('elementColor').value=rgbToHex(getComputedStyle(el).color);$('elementBg').value=rgbToHex(getComputedStyle(el).backgroundColor);$('elementSize').value=parseInt(getComputedStyle(el).fontSize)||16}
+function rgbToHex(rgb){if(!rgb||rgb==='rgba(0, 0, 0, 0)')return '#ffffff';let m=rgb.match(/\d+/g);if(!m||m.length<3)return '#ffffff';return '#'+m.slice(0,3).map(x=>Number(x).toString(16).padStart(2,'0')).join('')}
+$('applyElement').onclick=()=>{if(!selected)return;snapshot();const txt=$('elementText').value;const target=selected.querySelector('h1,h2,h3,p,span')||selected;if(txt)target.textContent=txt;selected.style.color=$('elementColor').value;selected.style.backgroundColor=$('elementBg').value;selected.style.fontSize=$('elementSize').value+'px';showToast('Element updated');saveDraft()};
+$('deleteElement').onclick=()=>{if(!selected)return;if(!confirm('Delete this selected element from the page?'))return;snapshot();selected.remove();selected=null;$('selectionControls').classList.add('hidden');$('noSelection').classList.remove('hidden');$('selectedLabel').textContent='No element selected';saveDraft()};
+function addElement(type){snapshot();let el=document.createElement(type==='section'?'section':'div');el.className='site-feature site-block';el.dataset.editable=type;let title=type==='text'?'New text section':type==='image'?'Image placeholder':type==='button'?'New button':type==='product'?'New product':type==='contact'?'Contact us':'New section';el.innerHTML='<div style="font-size:20px;color:var(--green)">✦</div><h3></h3><p>Click this element and use the settings panel to customise it.</p>';el.querySelector('h3').textContent=title;if(type==='button'){let b=document.createElement('button');b.className='btn primary small';b.textContent='New button';el.appendChild(b)}if(type==='image'){let box=document.createElement('div');box.style.cssText='height:90px;background:#eaf2e6;border-radius:8px;display:grid;place-items:center;color:#176b50';box.textContent='Image placeholder — upload integration required';el.appendChild(box)}$('siteCanvas').appendChild(el);bindCanvas();selectElement(el);saveDraft();showToast(title+' added')}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addElement(b.dataset.add));
+$('accentColor').oninput=e=>{document.documentElement.style.setProperty('--green',e.target.value);saveDraft()};
+$('deviceSize').onchange=e=>{$('siteCanvas').classList.remove('tablet','mobile');if(e.target.value!=='desktop')$('siteCanvas').classList.add(e.target.value)};
+$('addPage').onclick=()=>{let name=prompt('Enter the new page name:','Services');if(name&&name.trim()){project.pages.push(name.trim());saveDraft();showToast('Page "'+name.trim()+'" added to the project list. Multi-page routing needs backend implementation.')}}
+$('selexBtn').onclick=()=>{if(!selected){showToast('First select an element on the website canvas.');return}openSelex()};
+function openSelex(){const bg=document.createElement('div');bg.className='modal-bg';bg.innerHTML='<div class="modal"><div class="eyebrow">THRYVVT SELEX</div><h2>What would you like to change?</h2><p class="muted" style="font-size:13px">Selected element: '+(selected.dataset.editable||'website element')+'. AI instructions require an AI service connection. You can still edit manually below.</p><div class="field"><label>Change instruction</label><textarea id="selexInstruction" placeholder="e.g. Make this heading shorter and more welcoming."></textarea></div><div class="modal-actions"><button class="btn soft" id="selexClose">Close</button><button class="btn primary" id="selexApply">Apply simple text change</button></div></div>';document.body.appendChild(bg);bg.querySelector('#selexClose').onclick=()=>bg.remove();bg.querySelector('#selexApply').onclick=()=>{let v=bg.querySelector('#selexInstruction').value.trim();if(!v)return;let target=selected.querySelector('h1,h2,h3,p')||selected;snapshot();target.textContent=v;bg.remove();showToast('Text updated. Full AI editing requires an AI service connection.');saveDraft()}}
+function addProduct(){let name=prompt('Product or service name:');if(!name)return;let price=prompt('Price in INR (numbers only):');if(!price||!Number.isFinite(Number(price))||Number(price)<0){showToast('Enter a valid price in INR.');return}snapshot();project.products.push({name,price:Number(price)});renderProducts();saveDraft();showToast('Product added. Customer ordering can be enabled after product details and fulfilment settings are configured.')}
+function renderProducts(){let list=$('productList');list.innerHTML='';if(!project.products.length){list.innerHTML='<div class="product-item"><b>Your first product</b><small>Add real products to show them here.</small><strong>Not for sale yet</strong></div>';return}project.products.forEach(p=>{let el=document.createElement('div');el.className='product-item';let b=document.createElement('b');b.textContent=p.name;let sm=document.createElement('small');sm.textContent='Available product / service';let st=document.createElement('strong');st.textContent='₹'+p.price.toLocaleString('en-IN');el.append(b,sm,st);list.appendChild(el)})}
+$('previewBtn').onclick=()=>openPreview();function openPreview(){let clone=$('siteCanvas').cloneNode(true);clone.removeAttribute('id');clone.querySelectorAll('.selected').forEach(x=>x.classList.remove('selected'));clone.querySelectorAll('[data-editable]').forEach(x=>x.classList.remove('site-block'));$('previewMount').innerHTML='';$('previewMount').appendChild(clone);showScreen('previewScreen')}
+$('backEditor').onclick=()=>showScreen('editorScreen');$('previewPublish').onclick=()=>showScreen('publishScreen');$('publishBtn').onclick=()=>showScreen('publishScreen');$('publishBack').onclick=()=>showScreen('editorScreen');
+$('confirmPublish').onclick=()=>{let selectedDomain=document.querySelector('input[name="domain"]:checked').value;let addr='';if(selectedDomain==='subdomain'){let n=$('subdomainName').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-');if(!n){showPublishError('Enter a subdomain name.');return}addr=n+'.thryvvt.com'}else{addr=$('customDomain').value.trim();if(!/^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(addr)){showPublishError('Enter a valid custom domain, such as www.example.com.');return}}if(!$('publishConfirm').checked){showPublishError('Please confirm that you have reviewed the website and have rights to publish its content.');return}showPublishError('');$('publishUrl').textContent='Proposed public address: https://'+addr;$('publishSuccess').classList.remove('hidden');showToast('Publishing details saved in this browser. Live deployment is not connected yet.');saveDraft()};
+function showPublishError(msg){$('publishNotice').textContent=msg;$('publishNotice').classList.toggle('hidden',!msg)}
+$('undoBtn').onclick=()=>{if(!undoStack.length)return showToast('Nothing to undo.');redoStack.push($('siteCanvas').innerHTML);$('siteCanvas').innerHTML=undoStack.pop();selected=null;bindCanvas();$('selectionControls').classList.add('hidden');$('noSelection').classList.remove('hidden');saveDraft()};
+$('redoBtn').onclick=()=>{if(!redoStack.length)return showToast('Nothing to redo.');undoStack.push($('siteCanvas').innerHTML);$('siteCanvas').innerHTML=redoStack.pop();selected=null;bindCanvas();saveDraft()};
+function renderProjects(){let data=null;try{data=JSON.parse(localStorage.getItem('thryvvt_project'))}catch(e){}if(data&&data.project){$('projectList').innerHTML='<div class="domain-option"><span><strong></strong><small>Saved locally on this device</small></span><button class="btn primary small" id="openSaved">Open project</button></div>'; $('projectList').querySelector('strong').textContent=data.project.name;$('openSaved').onclick=()=>{restoreDraft();project=data.project;$('editorProjectName').textContent=project.name;showScreen('editorScreen');bindCanvas()}}}
+$('projectCreate').onclick=()=>showScreen('chooseScreen');$('projectsHome').onclick=()=>showScreen('welcomeScreen');
+$('helpBtn').onclick=()=>{const mail='support@thryvvt.com';showToast('Help & Support contact placeholder: '+mail+'. Configure a real support inbox before launch.')};
+$('accountBtn').onclick=()=>showToast('Account sign-in requires secure authentication setup.');
+// Restore a previously saved draft only when the user opens My Projects.
+restoreDraft();
+</script>
+</body>
+</html>
